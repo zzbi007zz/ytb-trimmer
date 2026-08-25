@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube → Audio Trimmer</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main id="app">
+    <section id="state-form">
+      <h1>YouTube → Audio Trimmer</h1>
+      <p class="subtitle">Paste a link, wait for the download, drag a range on the waveform, export WAV or MP3.</p>
+      <form id="url-form">
+        <input id="url-input" type="text" placeholder="YouTube URL" autocomplete="off" spellcheck="false" autofocus>
+        <button type="submit" id="fetch-btn">Fetch</button>
+      </form>
+    </section>
+
+    <section id="state-progress" hidden>
+      <div id="progress-meta" hidden>
+        <h2 id="video-title"></h2>
+        <p id="video-duration" class="muted"></p>
+      </div>
+      <div id="progress-bar" class="bar indeterminate"><div id="bar-fill"></div></div>
+      <p id="stage-label" class="muted">Starting…</p>
+    </section>
+
+    <section id="state-editor" hidden>
+      <header class="editor-header">
+        <h2 id="editor-title"></h2>
+        <span id="editor-duration" class="muted"></span>
+      </header>
+      <div id="waveform"></div>
+      <p id="wave-placeholder" class="muted" hidden>Waveform disabled in mock mode. Times below still work.</p>
+      <div class="times">
+        <label>Start<input id="start-input" class="time-input" spellcheck="false"></label>
+        <span class="sep">–</span>
+        <label>End<input id="end-input" class="time-input" spellcheck="false"></label>
+      </div>
+      <div class="controls">
+        <button type="button" id="play-btn">Play selection</button>
+        <button type="button" id="stop-btn">Stop</button>
+        <span class="spacer"></span>
+        <button type="button" id="export-wav-btn">Export WAV</button>
+        <button type="button" id="export-mp3-btn">Export MP3</button>
+      </div>
+      <div class="footer-row">
+        <button type="button" id="new-video-btn" class="ghost">New video</button>
+      </div>
+    </section>
+
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
